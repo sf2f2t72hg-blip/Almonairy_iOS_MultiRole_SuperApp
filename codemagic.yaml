@@ -16,9 +16,8 @@ workflows:
           fi
           echo "Using Sources directory at: $SOURCES_DIR"
 
-          # Generate project.yml dynamically if not already committed
-          if [ ! -f "project.yml" ]; then
-            cat <<EOF > project.yml
+          # Generate project.yml dynamically (overwriting any old version)
+          cat <<EOF > project.yml
           name: AlmonairyFieldSales
           options:
             bundleIdPrefix: eg.com.almonairy
@@ -37,9 +36,8 @@ workflows:
                   INFOPLIST_KEY_UILaunchScreen_Generation: YES
                   INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Required for customer visit GPS check-in."
                   INFOPLIST_KEY_NSCameraUsageDescription: "Required for barcode scanning and proof of delivery."
-                  SWIFT_VERSION: "6.0"
+                  SWIFT_VERSION: "5.0"
           EOF
-          fi
 
           brew install xcodegen
           xcodegen generate
@@ -50,6 +48,7 @@ workflows:
             -project AlmonairyFieldSales.xcodeproj \
             -scheme AlmonairyFieldSales \
             -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
             -configuration Release \
             -derivedDataPath "$CM_BUILD_DIR/build" \
             CODE_SIGNING_ALLOWED=NO
